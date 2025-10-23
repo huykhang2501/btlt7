@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Management</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 8px;
+    }
+    th, td {
+      text-align: center;
+    }
+    input {
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h3>Quản lý thông tin user</h3>
+
+  <input type="text" id="name" placeholder="Name">
+  <input type="text" id="email" placeholder="Email Address">
+  <input type="date" id="birthdate" placeholder="Birthdate">
+  <button id="addRow">Add Row</button>
+
+  <br><br>
+
+  <table id="userTable" width="80%">
+    <thead>
+      <tr>
+        <th>Select</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Birthdate</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <br>
+  <button id="deleteRow">Delete Row</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

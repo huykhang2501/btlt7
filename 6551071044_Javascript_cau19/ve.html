@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Thông tin vé</title>
+  <style>
+    body { font-family: Arial; margin: 30px; }
+    table { border-collapse: collapse; width: 300px; }
+    td, th { padding: 6px; border-bottom: 1px solid #ccc; }
+    h3 { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <h3>Thông tin vé</h3>
+  <div id="ticketInfo"></div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("ticketData"));
+
+    if (data) {
+      const totalPerSeat = data.showPrice * data.roomValue;
+      const total = totalPerSeat * data.seats.length;
+
+      let seatRows = "";
+      data.seats.forEach(seat => {
+        seatRows += `<tr><td>${seat}</td><td>${totalPerSeat.toLocaleString()} đ</td></tr>`;
+      });
+
+      document.getElementById("ticketInfo").innerHTML = `
+        <p><b>Khách hàng:</b> ${data.name}</p>
+        <p><b>Ngày chiếu:</b> ${data.date}</p>
+        <p><b>Phim:</b> ${data.movie}</p>
+        <p><b>Suất chiếu:</b> ${data.showtimeText}</p>
+        <p><b>Phòng chiếu:</b> ${data.roomText}</p>
+        <table>
+          <tr><th>Ghế</th><th>Giá vé</th></tr>
+          ${seatRows}
+          <tr><th colspan="2">Tổng tiền: ${total.toLocaleString()} đ</th></tr>
+        </table>
+      `;
+    } else {
+      document.getElementById("ticketInfo").innerHTML = `<p>Không có dữ liệu vé.</p>`;
+    }
+  </script>
+</body>
+</html>
